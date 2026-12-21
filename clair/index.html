@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clair</title>
+<meta name="claude:search" content="Bilingual (Portuguese and English) presentation page for Clair, a conversational agent that joins student group chats and asks talk-move questions from the Academically Productive Talk framework. Visitors read how it works, explore the talk moves by goal in a colour-coded explainer, replay example and simulated chats step by step, and browse publications. Project landing page with a chat replay demo.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F2; --surface:#FFFFFF; --sunk:#E9EFE8;
+  --ink:#18241C; --muted:#4A5A4F; --rule:#D3DDD4;
+  --celadon:#ACE1AF; --celadon-soft:#DDF1DE; --accent:#2B6843;
+  --g1:#4472C4; --g2:#ED7D31; --g3:#70AD47; --g4:#FFC000;
+  --g1t:#2D5596; --g2t:#9C4A15; --g3t:#3F6E24; --g4t:#7A5900;
+  --bubble:#FFFFFF; --bubble-clair:#DDF1DE;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --wrap:1180px; --gut:clamp(20px,4vw,48px);
+  --focus:0 0 0 3px var(--paper), 0 0 0 5px var(--accent);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#111814; --surface:#18211B; --sunk:#1E2921;
+    --ink:#E3ECE4; --muted:#A5B4A9; --rule:#2D3A31;
+    --celadon-soft:#22362A; --accent:#ACE1AF;
+    --g1t:#93B4EC; --g2t:#F3A66E; --g3t:#A2D17F; --g4t:#FFD45E;
+    --bubble:#1E2921; --bubble-clair:#25392C;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.65;font-optical-sizing:auto}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;z-index:50;font-family:var(--sans)}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.2rem;color:var(--ink);text-decoration:none;flex:0 0 auto}
+.brand img{width:30px;height:30px;border-radius:50%;background:var(--celadon)}
+nav.main{flex:1;overflow-x:auto;scrollbar-width:none}
+nav.main::-webkit-scrollbar{display:none}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;white-space:nowrap}
+nav.main a{display:block;padding:6px 10px;font-family:var(--sans);font-size:.9rem;color:var(--muted);text-decoration:none;border-radius:6px}
+nav.main a:hover{color:var(--ink);background:var(--sunk)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;padding:2px;flex:0 0 auto}
+.lang button{font:inherit;font-family:var(--sans);font-size:.8rem;letter-spacing:.04em;border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){nav.main{display:none}.top .wrap{justify-content:space-between}}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);font-weight:400}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.lead{font-size:clamp(1.1rem,1rem + .4vw,1.3rem);color:var(--muted);max-width:38em;line-height:1.55}
+.intro{color:var(--muted);max-width:40em;margin-top:.75em}
+.prose{max-width:36em}
+.ui{font-family:var(--sans)}
+
+[hidden]{display:none !important}
+section{scroll-margin-top:58px;padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:clamp(28px,4vw,44px)}
+.sec-num{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-bottom:.6em;font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kicker{font-family:var(--sans);font-size:.95rem;color:var(--accent);margin-bottom:1.1em}
+.hero h1{font-size:clamp(2.2rem,1.4rem + 3.4vw,4.1rem);font-weight:350;line-height:1.06;letter-spacing:-.02em;margin-bottom:.5em;max-width:14em;text-wrap:balance}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8em}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.95rem;padding:11px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--sunk)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.hero-figure{position:relative;justify-self:center;width:min(100%,400px)}
+.disc{aspect-ratio:1;border-radius:50%;background:var(--celadon);display:grid;place-items:end center;overflow:hidden}
+.disc img{width:88%;height:auto}
+.hero-bubble{position:absolute;left:-16%;bottom:-4%;max-width:78%;background:var(--surface);border:1px solid var(--rule);border-radius:14px 14px 14px 4px;padding:12px 14px;font-family:var(--sans);font-size:.92rem;line-height:1.45;box-shadow:0 6px 24px -12px rgba(20,40,28,.35)}
+.hero-bubble .who{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-figure{width:min(78%,320px)}.hero-bubble{position:relative;left:auto;bottom:auto;max-width:none;margin:-36px 0 0}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
+.about-grid .prose p:first-child{font-size:1.15rem}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* pipeline */
+.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:step}
+.pipe li{position:relative;padding:0 24px 0 0}
+.pipe .node{display:flex;align-items:center;gap:0;margin-bottom:18px}
+.pipe .dot{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--sans);font-size:.95rem;background:var(--paper);font-variant-numeric:tabular-nums}
+.pipe li:last-child .dot{background:var(--celadon);border-color:var(--celadon);color:#18241C}
+.pipe .line{flex:1;height:0;border-top:1.5px dashed var(--muted);margin-left:8px;position:relative}
+.pipe .line::after{content:"";position:absolute;right:-1px;top:-5.5px;border:5px solid transparent;border-left:7px solid var(--muted);border-right:0}
+.pipe li:last-child .line{display:none}
+.pipe h3{font-size:1.1rem;margin-bottom:.4em}
+.pipe p{font-size:.95rem;color:var(--muted);margin:0;max-width:34em;font-family:var(--sans);line-height:1.5}
+@media (max-width:1020px){
+  .pipe{grid-template-columns:1fr;gap:0}
+  .pipe li{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:0 0 26px}
+  .pipe .node{grid-row:1 / span 3;flex-direction:column;margin:0;height:100%}
+  .pipe .line{border-top:0;border-left:1.5px dashed var(--muted);margin:8px 0 0;width:0;flex:1}
+  .pipe .line::after{display:none}
+}
+
+/* moves explainer */
+.lanes{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+.lane{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:0 0 12px;display:flex;flex-direction:column;overflow:hidden}
+.lane-head{padding:16px 16px 14px;border-top:6px solid var(--gc);}
+.lane-num{font-family:var(--sans);font-size:.8rem;color:var(--gt);margin-bottom:4px}
+.lane-head h3{font-size:1.08rem;line-height:1.25}
+.lane-head p{font-size:.88rem;color:var(--muted);margin:.5em 0 0;line-height:1.45;font-family:var(--sans)}
+.lane ul{list-style:none;margin:0;padding:0 10px;display:flex;flex-direction:column;gap:8px}
+.move{width:100%;text-align:left;font:inherit;font-family:var(--sans);font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--gc);border-radius:6px;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.move:hover{border-color:var(--gc)}
+.move[aria-expanded="true"]{background:var(--gc-soft);border-color:var(--gc)}
+.move .chev{flex:0 0 auto;width:10px;height:10px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
+.move[aria-expanded="true"] .chev{transform:rotate(45deg)}
+.g1{--gc:var(--g1);--gt:var(--g1t);--gc-soft:color-mix(in srgb,var(--g1) 14%,var(--surface))}
+.g2{--gc:var(--g2);--gt:var(--g2t);--gc-soft:color-mix(in srgb,var(--g2) 14%,var(--surface))}
+.g3{--gc:var(--g3);--gt:var(--g3t);--gc-soft:color-mix(in srgb,var(--g3) 14%,var(--surface))}
+.g4{--gc:var(--g4);--gt:var(--g4t);--gc-soft:color-mix(in srgb,var(--g4) 16%,var(--surface))}
+.g0{--gc:var(--muted);--gt:var(--muted);--gc-soft:var(--sunk)}
+.detail{margin-top:16px;background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--gc);border-radius:10px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.detail[hidden]{display:none}
+.detail .lbl{font-family:var(--sans);font-size:.85rem;color:var(--gt);margin:0 0 .3em}
+.detail h3{font-size:1.5rem;font-weight:400;margin-bottom:.8em}
+.detail blockquote{margin:1em 0 0;padding:.2em 0 .2em 1em;border-left:3px solid var(--gc);font-style:italic;font-size:1.05rem}
+.detail-when{margin:0}
+@media (max-width:980px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.lanes{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
+.modes{margin-top:clamp(36px,5vw,56px)}
+.modes h3{margin-bottom:.8em}
+.modes dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin:0}
+.modes dl > div{border-top:1px solid var(--rule);padding-top:12px}
+.modes dt{font-family:var(--sans);margin-bottom:.25em}
+.modes dd{margin:0;color:var(--muted);font-size:.95rem}
+
+/* chat */
+.chat{font-family:var(--sans);font-size:.95rem;line-height:1.45;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:92%}
+.msg .av{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#fff;background:var(--sc,#6b7a70)}
+.msg .av img{width:32px;height:32px;border-radius:50%;background:var(--celadon)}
+.msg .body{background:var(--bubble);border:1px solid var(--rule);border-radius:12px 12px 12px 3px;padding:8px 12px;min-width:0}
+.msg .name{display:block;font-size:.78rem;color:var(--muted);margin-bottom:1px}
+.msg.clair .body{background:var(--bubble-clair);border-color:color-mix(in srgb,var(--celadon) 70%,var(--rule))}
+.badge{display:inline-block;margin-top:6px;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid var(--gc);color:var(--gt);background:var(--surface)}
+.sysline{align-self:center;font-size:.82rem;color:var(--muted);font-style:italic;display:flex;align-items:center;gap:10px;width:100%;text-align:center}
+.sysline::before,.sysline::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+.typing .body{padding:12px 14px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.msg.enter{animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.dots i{animation:none;opacity:.6}.msg.enter{animation:none}.move .chev{transition:none}}
+
+/* player */
+.player{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.tabs{grid-column:1 / -1;display:flex;border-bottom:1px solid var(--rule);background:var(--sunk)}
+.tabs button{font:inherit;font-family:var(--sans);font-size:.95rem;padding:14px 20px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);background:var(--surface)}
+.side{border-right:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:14px}
+.note{font-family:var(--sans);font-size:.85rem;color:var(--muted);background:var(--sunk);border-radius:6px;padding:10px 12px;margin:0;line-height:1.45}
+.convlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.convlist button{width:100%;text-align:left;font:inherit;font-family:var(--sans);font-size:.9rem;background:none;border:1px solid transparent;color:var(--ink);padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.convlist button:hover{background:var(--sunk)}
+.convlist button[aria-current="true"]{border-color:var(--rule);background:var(--paper)}
+.convlist .sw{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--gc)}
+.stage{display:flex;flex-direction:column;min-width:0}
+.stage-head{padding:14px 20px;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:.88rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stage-head strong{font-weight:400;color:var(--ink)}
+.log{height:440px;overflow-y:auto;padding:20px;background:var(--paper);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){.log{scroll-behavior:auto}}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--rule)}
+.controls .btn{padding:8px 14px;font-size:.9rem}
+.speed{display:flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.speed div{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.speed button{font:inherit;border:0;background:none;color:var(--muted);padding:6px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+@media (max-width:760px){
+  .player{grid-template-columns:minmax(0,1fr)}
+  .tabs button{flex:1 1 0;padding:12px 10px;line-height:1.3}
+  .side{min-width:0;border-right:0;border-bottom:1px solid var(--rule)}
+  .convlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .convlist li{flex:0 0 auto}
+  .convlist button{white-space:nowrap}
+  .log{height:380px;padding:14px}
+  .speed{margin-left:0}
+}
+
+/* pubs */
+.pubs-block{margin-top:8px}
+.pubs-block + .pubs-block{margin-top:clamp(40px,5vw,60px)}
+.pubs-block > h3{font-family:var(--sans);font-size:.95rem;font-weight:400;color:var(--muted);margin-bottom:14px}
+.is-featured .year-group li{border-left:3px solid var(--celadon);padding-left:14px}
+.is-featured .year-group li a{font-size:1.08rem}
+.is-other .year-group li a{font-size:.98rem}
+.featured{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feat{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--celadon);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.feat a{color:var(--ink);text-decoration:none;font-size:1.12rem;line-height:1.35}
+.feat a:hover{text-decoration:underline}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.year-group{display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:16px 0}
+.year-group .y{font-family:var(--sans);font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.year-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.year-group li a{color:var(--ink);text-decoration-color:var(--rule)}
+.year-group li a:hover{text-decoration-color:var(--accent)}
+.pubnote{margin-top:24px;font-family:var(--sans);font-size:.85rem;color:var(--muted);max-width:50em}
+@media (max-width:520px){.year-group{grid-template-columns:1fr;gap:6px}}
+
+/* run */
+.run-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+.code{position:relative;background:#18241C;color:#DDEEDF;border-radius:10px;padding:18px 20px;padding-right:64px;font-family:var(--mono);font-size:.9rem;line-height:1.6;overflow-x:auto}
+@media (prefers-color-scheme: dark){.code{background:#0B110D;border:1px solid var(--rule)}}
+.code pre{margin:0;white-space:pre}
+.copy{position:absolute;top:10px;right:10px;font-family:var(--sans);font-size:.8rem;background:#2A3A2F;color:#DDEEDF;border:1px solid #3B4E41;border-radius:6px;padding:6px 8px;cursor:pointer;display:grid;place-items:center}
+.copy:hover{background:#34483A}
+.copy svg{width:16px;height:16px}
+.copy:focus-visible{box-shadow:0 0 0 2px #18241C,0 0 0 4px var(--celadon)}
+.code-label{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:1.4em 0 .5em}
+.license{margin-top:14px;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+@media (max-width:860px){.run-grid{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--rule);padding:32px 0 48px;font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer img{width:36px;height:36px;border-radius:50%;background:var(--celadon)}
+footer .f-left{display:flex;align-items:center;gap:12px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Clair"><img src="data:image/webp;base64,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" alt="" width="30" height="30">Clair</a>
+    <nav class="main" aria-label="Clair"><ul id="navlist"></ul></nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português">PT</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="kicker" data-t="hero.kicker"></p>
+        <h1 data-t="hero.title"></h1>
+        <p class="lead" data-t="hero.lead"></p>
+        <div class="ctas">
+          <a class="btn solid" href="#demo" data-t="hero.cta_demo"></a>
+          <a class="btn" id="cta-code" href="#" data-t="hero.cta_code"></a>
+        </div>
+      </div>
+      <figure class="hero-figure" aria-hidden="true" style="margin:0">
+        <div class="disc"><img src="data:image/webp;base64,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" alt="" width="360" height="360"></div>
+        <div class="hero-bubble" id="hero-bubble" hidden><span class="who">Clair</span><span id="hero-bubble-text"></span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div><p class="sec-num" aria-hidden="true">1</p><h2 data-t="about.title"></h2></div>
+      <div class="prose" id="about-paras"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-num" aria-hidden="true">2</p><h2 data-t="how.title"></h2><p class="intro" data-t="how.intro"></p></div>
+      <ol class="pipe" id="pipe"></ol>
+    </div>
+  </section>
+
+  <section id="moves">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-num" aria-hidden="true">3</p><h2 data-t="moves.title"></h2><p class="intro" data-t="moves.intro"></p></div>
+      <div class="lanes" id="lanes"></div>
+      <div class="detail" id="move-detail" hidden tabindex="-1" aria-live="polite"></div>
+      <div class="modes" id="modes"></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-num" aria-hidden="true">4</p><h2 data-t="demo.title"></h2><p class="intro" data-t="demo.intro"></p></div>
+      <div class="player" id="player">
+        <div class="tabs" role="tablist" id="tabs">
+          <button type="button" role="tab" id="tab-ex" aria-controls="panel" aria-selected="true" data-tab="examples" data-t="demo.tab_examples"></button>
+          <button type="button" role="tab" id="tab-sim" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="sim" data-t="demo.tab_sim"></button>
+        </div>
+        <div class="side">
+          <p class="note" id="player-note"></p>
+          <ul class="convlist" id="convlist"></ul>
+        </div>
+        <div class="stage" id="panel" role="tabpanel" aria-labelledby="tab-ex">
+          <div class="stage-head" id="stage-head"></div>
+          <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+          <div class="log" id="log" role="log" aria-live="polite" tabindex="0"><div class="chat" id="chat"></div></div>
+          <div class="controls">
+            <button type="button" class="btn solid" id="btn-play"></button>
+            <button type="button" class="btn" id="btn-step" data-t="demo.step"></button>
+            <button type="button" class="btn" id="btn-restart" data-t="demo.restart"></button>
+            <div class="speed"><span id="speed-lbl" data-t="demo.speed"></span>
+              <div role="group" aria-labelledby="speed-lbl" id="speeds">
+                <button type="button" data-speed="1" aria-pressed="true">1x</button>
+                <button type="button" data-speed="2" aria-pressed="false">2x</button>
+                <button type="button" data-speed="4" aria-pressed="false">4x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pubs">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-num" aria-hidden="true">5</p><h2 data-t="pubs.title"></h2><p class="intro" data-t="pubs.intro"></p></div>
+      <div id="pubs-out"></div>
+      <p class="pubnote" data-t="pubs.note"></p>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="wrap run-grid">
+      <div><p class="sec-num" aria-hidden="true">6</p><h2 data-t="run.title"></h2></div>
+      <div>
+        <div class="prose" id="run-text"></div>
+        <p class="ui" id="api-p"><a id="api-link" href="#" target="_blank" rel="noopener"></a></p>
+        <p class="code-label" id="code-label"></p>
+        <div class="code" id="code"><pre><code id="code-text"></code></pre>
+          <button type="button" class="copy" id="btn-copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" hidden><path d="M3 8.5l3 3 7-7"/></svg></button>
+        </div>
+        <p class="license" data-t="run.license"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-left"><img src="data:image/webp;base64,UklGRoQNAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSKQEAAAB8EVrt2nbtm39KaXSG4Zt28aTbdu2bRvTtm172LZtmznl9E9UlJpLnu8RMQEoUqzBwCaoqxgAXXqPC777x7/84UfnbTYjoFUxAKudf3ti/2cvng0qZqZSA1HoTtcGSU/+vymTT6yF3iadU2Cdq0imHOyfP+Fbq8y54abrLAzAOqYY/3TQPThk5muvkHz/puNmhEiXDHNfzXC2GGREkHxiL0C6Y1jyYaZgqxEkIyfyW5OQrigWf4qJI87Ov02r0g3FHA8ycfSf8AewToiOXc3EEhO3g3XBcCETi8zx+LQi5RnWyB5l0Hk4rDhRuZLOQnPcNyZSmmErZhYbsS6sMLEpN5fk/DKawqZgA2aWm/mIwkoSw5I3RkkMfmEcVo4I9n2LwaIzr18RJoUocBGZWbjzra0gUoRi8qf0YPFOngPRAhTT/ZUp2MHI/F4jOjLFdFcysZuR+JMGOiLF9FcysbOJPxsTGYnIlL8yscOJPzOTEYjhe0zsdOJn0YzAcAYTO+48ENaaYUum6FrkD1eDtqQy5/OR2fnMe6dRacfwczor6PwUrBXDrnTWMNzXgrYgMu0TkatA520TKsMZzqGzks4DYUOpzP9GRC1yPD2ryDCGS+ispvMU2BCKOV6KqEeOh6cWGcxwKp0Vde6JZiDB5IORqxLXmAxkWI/BuvrK0ME+x1QX5ymwAQRj9zPX5kqRARSrpGBdg+8uAO3X4Dh6ZZi5C6yf4tf1SfzyAIKJh5hr47xRpY9iwXcZtQm+PCukl2FN1jf4yTLQfjszV4fBTWG9GhxJr49zr0HOrtPh/QxfY6pP4nlo+n2lTuf8P/lanc4d5Pw6Hd+vwdH0+jj3gvUy7FejzO0H2ZBRnWBeEdpLsfTHjPq8NU8/wfTP1ifzvjFILwiupNfG+RMY+ja4hKk+R6DpZ9iUuTJBXwHaTzDTC8x1ybx3DNIPip+H1yXF52AYsJG9WZnMLQYTzPU6oyaZT88AGQSKb9Nr4jwfhiFW+yRHPSLeWhA6GBS/ZRpB8O+v5Cgo8XtQDGnYMOcROA+/iKmgnFaXoaD4Hb29zG3Gr2EuxvlVKFpY6aMcbQVjFcx8d+RCIr85v7QAw6fp7T03C/AZeiHOU2BoUXT6B5lbct6I6b7zbrDMzLumVmkDirXdox3GJ1+5jqVG/nA1KNo1nMfU0v96FJJ4DAwti9lf6G15ZqGJP4VJW1CZ7UF6S8U6b5tOBO0blnyNuUvOZ+eDYpSGNd+md8f54vIwjNaw7lv0rjifXxmGUTdY43mmbiQ+sSwajN6w5D1MUV44b5gHhhINs/yC9NKc/O60MJSpwAkfMEVJ2fnWYYCiVBGsch2ZopRI5D+XgQoKNowd+zLpUUI4+fRBBkPZCsz/2TdJz6PKTr5/xRyAonQxYJHL3yAj5Wgrcgrylc8vAxi6qAbMe+JdJOmeY5jI7iR5xzFzASboqBowZf3P38//DffkPZN7kKTfecVaBpiiw9oAGFvlqJ8++h6HfO+RHx+5vAJoBB0XMwCYXGijfc759M/+8Pvf//HHV5y15/oLTwKAmaCGoo2iRW1UUFFRa5rGVFWtaRpTQbFWUDgguggAANAnAJ0BKmAAYAA+YSaQRiQiIaEsck3IgAwJaADFv4UE/9H52dofw3CsnCsJepT9LbxDzAecL/kf2Z93P9y9QD/M9RT+1/sIfsz6c3se/u76SvUAf//iPv6j2zf436se5E9ES0yX/Ezvd2rd5JmO9QLtr/yPBq1QVWigB+hfVf/tvHj9P+wN/L/7B/w/7x7YHsR9En9XHQW5giifzLVvjLX5OXvektqlErPeQD5AvZ8X+bzrzlaLpc//RtygtFpXYek3cXM6IijD1aFrW2YoTgqU6YrHqUp4xtXmMLJLsS7oO1vvro0BtH9h6j6GzVKpmtPfgwFEHIBYVrEpMaPLbLcbI2z8FyePSxd6fgw0TIZsTwSlaDZqxRsQ76uUvjMq1WrWLsBZUO0S27/l8mkzYJ6jpAUhmF1MjKlF+XKVh9ht6N3/FpOQAAD+/nyWdAGZiFATxLwRDKk2dYfeVbfgRk9fKaWyivrnKs+xmjFIuHqH2cLjg7gzmZg98+fPQ0Lj8WQjBOBinFc2g3Z4CMQBTj14R13j6+0a/n22cB2hFkRW/3KzBekwdvk9IB8M87mCgpnByQQUsYy3M9D69TLbzbBgNtHrRCQSXSIPG0oOpW5B+dQxU8gYAAUytH9dg8ND23phC35wC/4csQl/pdNCXkRlV7rpowHh+Ck6YuNV/HSMbkzIwRZvwzghxRuw79BjembT/IPf5sgZd+3O2UX1v8RksIESgbxyX/loyfhdHN39KzGhR4r8DPzx5SdOf4EhlPRUIdyBzqU3GHP1+h3E8Ss4w5+wRFqnkmUKa1TTGrJtwutnwzyzypmEKAmFmmOptGSrHkIvD/g1yvUIUI20FM5Je1eViO/DT/ryGKGAbkTVOW5gwE1g8r73xticju+7P3buWu/AmJGNTyzv8VZapOhjrRFL7ZgwJZn/3/d4Qt+VwaygT0GH8bz++EM132LPfQSDsyhkE/XpZ5022llyTN+HxY9jSNnmaTcxEpfTo6trc+WiEuIROk+akkggSdqkUCJszMFeW/VD0LcPYsw+I6ajfAtApO7rEAav+eR8QBTjNW1S3Y80Vkh1HHb5ykXfOmtRfShBHI/Pwqfab3T+Y17EnnzeoDx/oIFGNC+/aizykjpmxCgnmhuXMoOfTqX9RPCo+0C1CuEDz4iKLAG8pw4qtlBWc+Ph0tSt1dZQ+Lvy137d9tMeObobxe1hQb7wMFofTOHAH80/lV65uCmiRIsQGFyzAh47+xlHGrp1JLQz20qzZeECSKq7djcF5kSAB13SV7c/ETN++Xx4sjqfE54QcPcDzMfdVGxvDRyPafP1/LOSjaSZ+vHoYpt5UWIrHtt3SaTdsaly26TCMZEBFkCVluw6rjyjxAqJNcMZIAKr93v9LhSSpAM1vqs+gHKuNq0Jj1pGKkXBbcc7O7U3owLlAx7SuoU0J3rSuvBFRLODTjYvBOIdfl+dHR+5cceiaCsCJzUSEYgu0SHFvpDDuofxi8esKC0/fr0rvcJQKphxLdjCuTwDL95a2DfuQ3d+/GFuTVNoSg+ELHZFw34XMbIY6WQ1rthWzExp9lFqqQ8JUTjlhGMGB36r25/M9qtU3QkvAWWSNjE4GJqzbfl36eLjO5ZiTTuRjwq4N0O894K90Osu231RFqpoqC5sR2OslMIeXgxCSdIADElGkDGueCwIb2yECaRi6LeUnMBaIhooD/IfWre9YdWU3QcMQeIauX4BfM8KhiJbwWAGzgMLlPJXh1g8uFiFxETI2HwzsX/SxvA/2EOUsXxD3PgBNerXhtufKulBZhEsF9pYuZZNJF+JJ4QapImr71j7ODv9qP/AxnV9pufjeRNYm2mJtJQ8bOJYRp2o7ut2+2NMtvP1iXxOzp8oqd3j/5anjDKLvwdn49mDVx2SfNwWbfhnFMhF8f4gjOwf8gb1b0HSW6H1pUAe4L1l2luVHIBPaxMtD/DBRgvdPShOpz36x6X0OAAI2Yo0MQ0KpysiQfDnhTw2OAPBoTTKv0fEPY51u4blzOU2rKYXvEmDw3Zi5Oi3LX1fA1cJQscHCbakQHDyy9ee430yPZ5va8Smk1sBKURWindffvV4+ZL9vkUxLZK4BUcmvE731j09Bn1MI/kbl779iWNKBfe60UrKd/hfVODqB/x4AqbCESPFlKwcnil20RJoD9vHH9ZQGFxOBw+AzqVQ5x/MnUKjVxifbwLuxhg+9LO/vv5+d94MZJNn8dsIOb+aaAPhT8fHuJ7NfbWgA2Qes9rV5ewuefKay+J7xRx4sOnTQfUc3eUzw1m89zNwa1v/1sEtL88LB5IDjpzU1tlOE7JJuP3+aDe9nvE4qkbd08vi18EozXKpxIQvHTgaEUZ14I6FO5YedDEt0G2GvsKGacWn7KC95TTXVA6dEGRXUGwUuMnbBz8pjbV+z0teHokLR6ECqUciSeNo/e1g00baW00U7jawoAcq5aho4EY8X+BTKyd9FPpqQkRYXeBVHn0r4XzLSPpmJVquMi1RJi4R8FJ4xKeeWW3/1f4eR4BLk3Dl8afmo0Egc6RNJkKdPDqWWrCYKhlMdDuGOKPxoYdC2omlJ1Hhb0wufCy2iRy7QVTOC6M/2uuKJDfpczMWI05VTi6y2yY3VF+cM3GIU2cWSexVazv4Mtqj3Q8sVwoeQ/jUBzPUbr9luZ4jjG0rc13g7SZNH9ea9IT007EboXEsO0s5sxWa7nf6rPrBbIVXl8B/TAUkFDVt4io6/ZwScWTagHI6Ubh1S3K+AOqTFtNA7HWg2YJSTXwSS6uH+JAY2kxMJ2q8MJAm2YD2kw1U71+IO4OAt1dLShGweICaIcGbDdIF0rzg15y2dAYpxXg8P0sbp13nYKxx5kMNRwZwS5GvwcS+/ISgTLTri3HVr3Bf/OsvU53fW6On5DBoGs7p4vDWJWf7d6n+4BXpB1EMs7fKorZnrAIw4drBkqm3O+pESAHEuEEtylgutAAA" alt="" width="36" height="36"><span data-t="footer.text"></span></div>
+    <ul><li><a id="f-orcid" href="#" data-t="footer.orcid"></a></li><li><a id="f-repo" href="#">GitHub</a></li></ul>
+  </div>
+</footer>
+
+<script type="application/json" id="content-data">{"pt":{"nav":{"about":"Sobre","how":"Como funciona","moves":"Talk moves","demo":"Demonstração","pubs":"Publicações","run":"Rodar a Clair"},"hero":{"kicker":"Agente conversacional para aprendizagem colaborativa","title":"Clair: uma colega de grupo que faz boas perguntas","lead":"A Clair acompanha o chat de pequenos grupos de alunos e, quando suas regras indicam, faz uma pergunta curta para estimular a discussão. Ela não dá respostas: devolve a palavra aos estudantes.","cta_demo":"Ver a demonstração","cta_code":"Código no GitHub"},"about":{"title":"O que é a Clair","paras":["A Clair (Collaborative Learning Agent for Interactive Reasoning) é um agente conversacional colaborativo. Ela participa de chats entre estudantes e usa learning analytics e um sistema especialista fuzzy para decidir quando intervir com um talk move, isto é, uma pergunta ou convite que estimula os alunos a explicar, ouvir e construir sobre as ideias uns dos outros.","Os talk moves seguem o framework Academically Productive Talk (APT), também chamado Accountable Talk, descrito por Michaels e O'Connor (2015). A Clair não ensina conteúdo nem responde às questões da tarefa. Seu papel é facilitar o diálogo entre os próprios alunos.","A Clair foi criada por Adelson de Araujo durante o doutorado em Instructional Technology na Universidade de Twente (2024). O projeto recebeu o Catalyst Award do Learning Agency Tools Competition 2024. Hoje Adelson é professor no IMD/UFRN, e o código da Clair está aberto sob licença Apache 2.0."]},"how":{"title":"Como a Clair decide intervir","intro":"Cada mensagem do chat passa por um pipeline com três módulos: uma API que recebe as mensagens, um módulo de compreensão de linguagem (NLU) e um mecanismo de disparo que escolhe o talk move.","steps":[{"name":"1. Mensagens do grupo","text":"A API recebe cada mensagem com o grupo, o autor e o horário. A Clair só atua em conversas com pelo menos duas pessoas e ignora as próprias mensagens."},{"name":"2. Análise do diálogo","text":"Classificadores de mensagens e um codificador de sentenças multilíngue estimam, a cada mensagem, variáveis do diálogo: se a conversa está no tema ou fora dele, se há confusão, há quanto tempo ninguém faz uma pergunta, há quanto tempo o grupo está em silêncio, o ritmo da conversa e quanto cada aluno contribui para o tema."},{"name":"3. Regras fuzzy e limiar","text":"Um sistema de regras fuzzy transforma essas variáveis em uma pontuação para cada talk move. A Clair só intervém se a maior pontuação atingir um limiar (0,75). Ela também espera algumas mensagens desde a última intervenção (janela de silêncio) e evita repetir o mesmo talk move em seguida (janela de repetição)."},{"name":"4. O talk move","text":"O talk move escolhido vira uma frase dirigida a um aluno pelo nome: em geral quem acabou de falar ou o colega que vinha contribuindo menos. As variações de cada frase se alternam. Se o aluno interpelado responde com uma mensagem desenvolvida em até dois minutos, a Clair pode enviar um breve follow-up."},{"name":"5. Saudação e conversa social","text":"Quando um grupo começa, a Clair se apresenta e explica que fará perguntas de vez em quando. Se um aluno se dirige a ela pelo nome, ela responde a perguntas simples, como quem ela é, e encaminha pedidos de ajuda de volta ao colega."}]},"moves":{"title":"Os talk moves do modo APT-Goals","intro":"No modo APT-Goals, cada talk move serve a um dos quatro objetivos do Academically Productive Talk. Nos exemplos, [speaker] é quem escreveu a última mensagem e [discussant] é o colega que a Clair convida a participar.","goals":[{"id":"goal1","name":"Objetivo 1: compartilhar ideias","text":"Ajudar cada aluno a expor o que está pensando."},{"id":"goal2","name":"Objetivo 2: ouvir e orientar uns aos outros","text":"Fazer os alunos prestarem atenção ao colega, se ajudarem e voltarem ao tema."},{"id":"goal3","name":"Objetivo 3: aprofundar o raciocínio","text":"Levar o grupo a ir além da primeira resposta."},{"id":"goal4","name":"Objetivo 4: engajar-se com o raciocínio do outro","text":"Fazer um aluno trabalhar sobre a ideia do colega."}],"items":[{"id":"checkin","goal":"goal1","name":"Checking-in","when":"Depois de um silêncio longo, a Clair convida os alunos a compartilhar o que pensam sobre os próximos passos.","example":"Parece um pouco quieto por aqui. Você gostaria de compartilhar seu progresso atual e se há algo do qual você não tem certeza sobre as próximas etapas?"},{"id":"reorienting","goal":"goal2","name":"Reorientação","when":"Quando o grupo passa algum tempo conversando fora do tema, a Clair traz a discussão de volta à tarefa.","example":"Estou um pouco perdido aqui. Vamos redirecionar sua discussão de volta para a lição?"},{"id":"peercoordination","goal":"goal2","name":"Apoio entre colegas","when":"Quando um aluno parece travado ou confuso, a Clair pede ao colega que o ajude a encontrar o próximo passo.","example":"[discussant], você acha que pode ajudar [speaker]? Por favor, compartilhe o que você acha que pode ser um bom próximo passo."},{"id":"peerquestioning","goal":"goal2","name":"Perguntas entre colegas","when":"Quando os alunos passam muito tempo sem fazer perguntas um ao outro, a Clair convida um deles a perguntar algo ao colega.","example":"[discussant], tem alguma pergunta para [speaker] sobre algo que você está achando difícil de entender?"},{"id":"whatif","goal":"goal3","name":"E se...?","when":"Quando os alunos estão discutindo o tema, a Clair propõe um cenário alternativo tirado de um banco de perguntas da tarefa. O exemplo abaixo está em inglês: na tarefa de digestão, esse banco não tem versão em português.","example":"[speaker], what do you think would happen if digestion products couldn't enter the blood?","example_lang":"en"},{"id":"pressreasoning","goal":"goal4","name":"Pedir justificativa","when":"Quando um aluno raciocina em termos gerais, a Clair pede ao outro que elabore o que foi dito ou dê um exemplo.","example":"[discussant], você poderia elaborar mais sobre o que [speaker] disse ou dar um exemplo para ilustrar?"}],"other_modes_title":"Outros modos","other_modes":[{"name":"apt-base","text":"Oito talk moves gerais do APT: construir sobre o que já foi dito, expandir o raciocínio, concordar ou discordar, vincular contribuições, recapitular, exemplificar, refrasear e complementar."},{"name":"self-determination","text":"Talk moves inspirados na teoria da autodeterminação, com apoio à autonomia, à competência e ao pertencimento. Disponível só em inglês."},{"name":"ssrl","text":"Intervenções voltadas à regulação socialmente compartilhada da aprendizagem, nas dimensões cognitiva, metacognitiva, comportamental, socioemocional e de perspectiva compartilhada. Disponível só em inglês."}],"example_caption":"Exemplo ilustrativo escrito pelo autor, em inglês; não é registro de conversa real."},"demo":{"title":"Demonstração","intro":"Veja como os talk moves aparecem em um chat e como é uma conversa entre alunos gerada por simulador. As conversas são reproduzidas passo a passo no navegador; nada é enviado a um servidor.","tab_examples":"Talk moves em ação","tab_sim":"Conversa simulada (CollabSim)","examples_note":"Exemplos ilustrativos, em inglês, escritos pelo autor para slides de apresentação. Não são registros de conversas reais.","sim_note":"Conversa entre dois alunos gerada offline pelo simulador CollabSim (EduChatSim), a partir de modelos de frases, sem LLM. A Clair não participa desta conversa.","play":"Reproduzir","pause":"Pausar","restart":"Recomeçar","speed":"Velocidade","step":"Próxima mensagem"},"pubs":{"title":"Publicações","intro":"Artigos sobre a Clair, agentes conversacionais e aprendizagem colaborativa.","featured_label":"Clair e aprendizagem colaborativa","all_label":"Outros trabalhos","note":"Lista compilada via OpenAlex a partir do identificador ORCID do autor; pode estar incompleta. Consulte o ORCID para a lista completa e atualizada."},"run":{"title":"Rodar a Clair","text":"A imagem Docker da Clair é pública. O docker-compose do repositório sobe a Clair junto com um banco MongoDB, na porta 8000, e a documentação interativa da API fica em /redoc. A API recebe mensagens, lista modos, idiomas e talk moves e devolve as intervenções de cada grupo; todas as rotas exigem uma chave de API. No modo APT-Goals há frases em inglês, português, neerlandês, espanhol, alemão e chinês.","code_label":"Baixar a imagem e subir a Clair com MongoDB","license":"Código aberto sob licença Apache 2.0.","code":"# imagem da Clair\ndocker pull ghcr.io/adaj/clair:v0.4.6\n\n# Clair + MongoDB (docker-compose)\ngit clone https://github.com/adaj/clair-oss\ncd clair-oss\ndocker-compose up -d\n\n# documentação da API: http://localhost:8000/redoc","api_label":"Documentação da API (instância da Universidade de Twente)"},"footer":{"text":"Clair, criada por Adelson de Araujo (Universidade de Twente; IMD/UFRN).","orcid":"ORCID"}},"en":{"nav":{"about":"About","how":"How it works","moves":"Talk moves","demo":"Demo","pubs":"Publications","run":"Run Clair"},"hero":{"kicker":"A conversational agent for collaborative learning","title":"Clair: a group member who asks good questions","lead":"Clair follows small-group student chats and, when its rules call for it, asks a short question to prompt discussion. It does not hand out answers; it gives the floor back to the students.","cta_demo":"See the demo","cta_code":"Code on GitHub"},"about":{"title":"About Clair","paras":["Clair (Collaborative Learning Agent for Interactive Reasoning) is a collaborative conversational agent. It joins chats between students and uses learning analytics and a fuzzy expert system to decide when to step in with a talk move: a question or prompt that encourages students to explain, listen, and build on each other's ideas.","The talk moves follow the Academically Productive Talk (APT) framework, also called Accountable Talk, described by Michaels and O'Connor (2015). Clair does not teach content or answer task questions. Its job is to facilitate dialogue among the students themselves.","Adelson de Araujo built Clair during his PhD in Instructional Technology at the University of Twente (2024). The project received the Catalyst Award in the Learning Agency Tools Competition 2024. Adelson is now a professor at IMD/UFRN, and Clair's code is open source under the Apache 2.0 license."]},"how":{"title":"How Clair decides when to speak","intro":"Every chat message goes through a pipeline of three modules: an API that receives messages, a natural language understanding (NLU) module, and a triggering engine that picks the talk move.","steps":[{"name":"1. Group messages","text":"The API receives each message with its group, author, and timestamp. Clair only acts in conversations with at least two people and ignores its own messages."},{"name":"2. Dialogue analysis","text":"Message classifiers and a multilingual sentence encoder estimate dialogue variables after each message: whether the talk is on or off topic, signs of confusion, how long since anyone asked a question, how long the group has been silent, the pace of the chat, and how much each student contributes on topic."},{"name":"3. Fuzzy rules and a threshold","text":"A fuzzy rule system turns these variables into a score for each talk move. Clair only intervenes when the top score reaches a threshold (0.75). It also waits a few messages after its last intervention (silence window) and avoids repeating the same move right away (repetition window)."},{"name":"4. The talk move","text":"The chosen move becomes a sentence addressed to a student by name, usually the last speaker or the partner who has contributed less. Phrasings rotate between variants. If the addressed student replies with a substantive message within two minutes, Clair may send a short follow-up."},{"name":"5. Greetings and small talk","text":"When a group starts, Clair introduces itself and explains that it will pose questions now and then. If a student addresses it by name, it answers simple questions, such as who it is, and redirects requests for help back to the partner."}]},"moves":{"title":"Talk moves in APT-Goals mode","intro":"In APT-Goals mode, each talk move serves one of the four goals of Academically Productive Talk. In the examples, [speaker] is the author of the last message and [discussant] is the partner Clair invites to join in.","goals":[{"id":"goal1","name":"Goal 1: share thoughts","text":"Help each student put their thinking into words."},{"id":"goal2","name":"Goal 2: listen and orient to one another","text":"Get students to attend to their partner, help each other, and stay on topic."},{"id":"goal3","name":"Goal 3: deepen reasoning","text":"Push the group beyond its first answer."},{"id":"goal4","name":"Goal 4: engage with others' reasoning","text":"Have one student work with their partner's idea."}],"items":[{"id":"checkin","goal":"goal1","name":"Checking-in","when":"After a long silence, Clair prompts students to share their thoughts on the next steps.","example":"It seems a bit quiet in this corner. Would you like to share your current progress and if there's anything you're unsure about the next steps?"},{"id":"reorienting","goal":"goal2","name":"Reorienting","when":"When students have been talking off topic for a while, Clair steers them back to the task.","example":"I'm getting a bit lost here. Shall we redirect your discussion back to the lesson?"},{"id":"peercoordination","goal":"goal2","name":"Peer support","when":"When one student seems stuck or confused, Clair asks the partner to help find a next step.","example":"[discussant], do you think you can help [speaker]? Please share what you think might be a good next step."},{"id":"peerquestioning","goal":"goal2","name":"Peer questioning","when":"When students have gone a long time without asking each other questions, Clair invites one of them to ask the partner something.","example":"[discussant], got any questions for [speaker] about something you are finding difficult to understand?"},{"id":"whatif","goal":"goal3","name":"What-if","when":"When students are discussing the topic, Clair asks them to consider an alternative scenario drawn from a task-specific question bank.","example":"[speaker], what do you think would happen if digestion products couldn't enter the blood?"},{"id":"pressreasoning","goal":"goal4","name":"Press for reasoning","when":"When one student is reasoning in broad terms, Clair asks the other to elaborate on it or give an example.","example":"[discussant], could you elaborate more on what [speaker] said or give one example to illustrate?"}],"other_modes_title":"Other modes","other_modes":[{"name":"apt-base","text":"Eight general APT talk moves: build on prior knowledge, expand reasoning, agree or disagree, link contributions, recap, give an example, rephrase, and add on."},{"name":"self-determination","text":"Talk moves based on self-determination theory, offering autonomy, competence, and relatedness support. English only."},{"name":"ssrl","text":"Prompts for socially shared regulation of learning, covering cognitive, metacognitive, behavioral, socio-emotional, and shared-perspective issues. English only."}],"example_caption":"Illustrative example written by the author; not a record of a real conversation."},"demo":{"title":"Demo","intro":"See how talk moves look inside a chat, and what a simulated student conversation looks like. Conversations replay step by step in your browser; nothing is sent to a server.","tab_examples":"Talk moves in action","tab_sim":"Simulated chat (CollabSim)","examples_note":"Illustrative examples written by the author for presentation slides. They are not records of real conversations.","sim_note":"A conversation between two students generated offline by the CollabSim (EduChatSim) simulator from sentence templates, without an LLM. Clair does not take part in this conversation.","play":"Play","pause":"Pause","restart":"Restart","speed":"Speed","step":"Next message"},"pubs":{"title":"Publications","intro":"Papers on Clair, conversational agents, and collaborative learning.","featured_label":"Clair and collaborative learning","all_label":"Other work","note":"List compiled via OpenAlex from the author's ORCID identifier; it may be incomplete. See ORCID for the complete, up-to-date list."},"run":{"title":"Run Clair","text":"Clair's Docker image is public. The repository's docker-compose file starts Clair alongside a MongoDB database on port 8000, and interactive API docs are served at /redoc. The API accepts messages, lists modes, languages, and talk moves, and returns each group's interventions; every route requires an API key. APT-Goals mode includes phrasings in English, Portuguese, Dutch, Spanish, German, and Chinese.","code_label":"Pull the image and start Clair with MongoDB","license":"Open source under the Apache 2.0 license.","code":"# Clair image\ndocker pull ghcr.io/adaj/clair:v0.4.6\n\n# Clair + MongoDB (docker-compose)\ngit clone https://github.com/adaj/clair-oss\ncd clair-oss\ndocker-compose up -d\n\n# API docs: http://localhost:8000/redoc","api_label":"API documentation (University of Twente instance)"},"footer":{"text":"Clair, created by Adelson de Araujo (University of Twente; IMD/UFRN).","orcid":"ORCID"}},"publications":[{"title":"Enhancing Student Engagement in Peer Discussions: The Role of a Collaborative Conversational Agent","year":2026,"venue":"IEEE ICALT 2026","url":"https://doi.org/10.1109/icalt68022.2026.00038","featured":true},{"title":"How Does an AI Conversational Agent Shape Students' Metacognitive Talk in Collaborative Learning?","year":2026,"venue":"IEEE ICALT 2026","url":"https://doi.org/10.1109/icalt68022.2026.00041","featured":true},{"title":"Enhancing Cognitive Skills in Online Student Dialogues with a Collaborative Conversational Agent","year":2026,"venue":"IEEE ICALT 2026","url":"https://doi.org/10.1109/icalt68022.2026.00043","featured":true},{"title":"Investigating the Impact of a Collaborative Conversational Agent on Dialogue Productivity and Knowledge Acquisition","year":2025,"venue":"International Journal of Artificial Intelligence in Education","url":"https://doi.org/10.1007/s40593-025-00469-7","featured":true},{"title":"The Impact of AI-Based Collaborative Conversational Agents on Metacognitive Awareness","year":2025,"venue":"Lecture Notes in Computer Science","url":"https://doi.org/10.1007/978-3-031-98465-5_27","featured":true},{"title":"Supporting productive dialogue with collaborative conversational agents: Frequency and sequence of learner behavior","year":2025,"venue":"CSCL 2025","url":"https://doi.org/10.22318/cscl2025.148870","featured":true},{"title":"Exploring human-AI interactions across various learning tasks: Diverse perspectives on augmenting learner","year":2025,"venue":"CSCL 2025","url":"https://doi.org/10.22318/cscl2025.370057","featured":true},{"title":"A learning analytics-based collaborative conversational agent to foster productive dialogue in inquiry learning","year":2024,"venue":"Journal of Computer Assisted Learning","url":"https://doi.org/10.1111/jcal.13007","featured":true},{"title":"Enhancing Student Dialogue Productivity with Learning Analytics and Fuzzy Rules","year":2024,"venue":"AIED 2024 (Lecture Notes in Computer Science)","url":"https://doi.org/10.1007/978-3-031-64299-9_36","featured":true},{"title":"MAI - A Proactive Speech Agent for Metacognitive Mediation in Collaborative Learning","year":2024,"venue":"ACM Conversational User Interfaces (CUI 2024)","url":"https://doi.org/10.1145/3640794.3665585","featured":true},{"title":"EduCUI: The First International Workshop for Conversational User Interfaces in Education","year":2024,"venue":"ACM Conversational User Interfaces (CUI 2024)","url":"https://doi.org/10.1145/3640794.3669997","featured":true},{"title":"Automated coding of student chats, a trans-topic and language approach","year":2023,"venue":"Computers and Education: Artificial Intelligence","url":"https://doi.org/10.1016/j.caeai.2023.100123","featured":true},{"title":"Supporting collaborative online science education with a transferable and configurable conversational agent","year":2023,"venue":"CSCL 2023","url":"https://doi.org/10.22318/cscl2023.469853","featured":true}],"links":{"repo":"https://github.com/adaj/clair-oss","orcid":"https://orcid.org/0000-0002-4219-1955","docker":"docker pull ghcr.io/adaj/clair:v0.4.6","api_docs":"https://next-lab-test.bms.utwente.nl/chatBot/redoc"}}</script>
+<script type="application/json" id="replay-data">[{"title":"Checking-in (Goal 1)","lang":"en","task":"Digestion (enzymes)","mode":"apt-goals","kind":"illustrative example authored by Adelson (slide), not a real or simulated log","messages":[{"author":"Sofia","role":"student","text":"I think the first one is saliva","talk_move":null},{"author":"Mike","role":"student","text":"I’m not sure","talk_move":null},{"author":"Clair","role":"clair","text":"It seems a bit quiet in this corner. Would you like to share your current progress or anything you're unsure about the next steps?","talk_move":"goal1_checkin","pause_before":"Long time without exchanging messages…"}]},{"title":"Reorienting (Goal 2)","lang":"en","task":"Digestion (enzymes)","mode":"apt-goals","kind":"illustrative example authored by Adelson (slide)","messages":[{"author":"Mike","role":"student","text":"Let’s play a game","talk_move":null},{"author":"Sofia","role":"student","text":"Gummy bear!!","talk_move":null},{"author":"Mike","role":"student","text":"No better another one","talk_move":null},{"author":"Sofia","role":"student","text":"What game then?","talk_move":null},{"author":"Clair","role":"clair","text":"I'm getting a bit lost here. Shall we redirect back to your discussion on digestion?","talk_move":"goal2_reorienting"}]},{"title":"Peer support / Peer coordination (Goal 2)","lang":"en","task":"Digestion (enzymes)","mode":"apt-goals","kind":"illustrative example authored by Adelson (slide); slide label 'Peer support' = repo id goal2_peercoordination","messages":[{"author":"Sofia","role":"student","text":"saliva must be at the top","talk_move":null},{"author":"Mike","role":"student","text":"I don’t see anything","talk_move":null},{"author":"Mike","role":"student","text":"only blank","talk_move":null},{"author":"Mike","role":"student","text":"I literally see nothing!!","talk_move":null},{"author":"Clair","role":"clair","text":"Sofia, do you think you can help Mike? Please share what you think might be a good next step.","talk_move":"goal2_peercoordination"}]},{"title":"Peer questioning (Goal 2)","lang":"en","task":"Digestion (enzymes)","mode":"apt-goals","kind":"illustrative example authored by Adelson (slide)","messages":[{"author":"Sofia","role":"student","text":"I think the first one is saliva","talk_move":null},{"author":"Mike","role":"student","text":"I think the second is stomach juice","talk_move":null},{"author":"Clair","role":"clair","text":"Sofia, do you have any questions for Mike about something you are finding difficult to understand?","talk_move":"goal2_peerquestioning","pause_before":"Long time without questioning each other…"}]},{"title":"What-if (Goal 3)","lang":"en","task":"Digestion (enzymes)","mode":"apt-goals","kind":"illustrative example authored by Adelson (slide)","messages":[{"author":"Sofia","role":"student","text":"Are you done with the answer of #1?","talk_move":null},{"author":"Mike","role":"student","text":"Now I’m done","talk_move":null},{"author":"Mike","role":"student","text":"What is the next one?","talk_move":null},{"author":"Sofia","role":"student","text":"Digestion allows the body to absorb nutrients into the blood via the intestines.","talk_move":null},{"author":"Clair","role":"clair","text":"Sofia, what do you think would happen if digestion products couldn't enter the blood?","talk_move":"goal3_whatif"}]},{"title":"Press for reasoning (Goal 4)","lang":"en","task":"Digestion (enzymes)","mode":"apt-goals","kind":"illustrative example authored by Adelson (slide)","messages":[{"author":"Sofia","role":"student","text":"What’s next?","talk_move":null},{"author":"Mike","role":"student","text":"I am doing question #3…","talk_move":null},{"author":"Mike","role":"student","text":"Enzymes help nutrients to be absorbed","talk_move":null},{"author":"Clair","role":"clair","text":"Sofia, could you elaborate more on what Mike said or give one example to illustrate?","talk_move":"goal4_pressreasoning","pause_before":"Students are reasoning in broad terms about the topic and one student is contributing more than the other."}]},{"title":"Add-on (APT-base)","lang":"en","task":"Photosynthesis (inferred from text)","mode":"apt-base","kind":"illustrative screenshot (fragment)","messages":[{"author":"Milhouse","role":"student","text":"I think the temperature and the sun that are influencing it","talk_move":null},{"author":"Clair","role":"clair","text":"Bart, to what your partner just mentioned, would you like to add anything?","talk_move":"add_on"}]},{"title":"Rephrasing (APT-base)","lang":"en","task":"Photosynthesis","mode":"apt-base","kind":"illustrative screenshot (fragment)","messages":[{"author":"Bart","role":"student","text":"my hypothesis is that temperature influences photosynthesis because it makes its reaction faster","talk_move":null},{"author":"Clair","role":"clair","text":"Milhouse, describe what your partner just said in your own words, please.","talk_move":"rephrasing"}]},{"title":"Recapping (APT-base)","lang":"en","task":"NÃO ENCONTRADO","mode":"apt-base","kind":"illustrative screenshot (fragment)","messages":[{"author":"Bart","role":"student","text":"yes the focus has gone","talk_move":null},{"author":"Clair","role":"clair","text":"Could someone summarize what we have talked about up until now?","talk_move":"recapping"}]},{"title":"CollabSim (sem Clair) — Detetives da digestão, 2 alunos, seed 7","lang":"pt-BR","task":"sci-enzyme-01","mode":null,"kind":"simulated student chat WITHOUT Clair interventions (base para Adelson inserir a Clair rodando o servidor real)","end":"a tarefa foi concluída","messages":[{"author":"Duda","role":"student","text":"acho que tem a ver com isso: pedaço menor = mt mais area de superficie","talk_move":null,"t_sim":38.83},{"author":"Luana","role":"student","text":"boa noite kkkkk","talk_move":null,"t_sim":45.9},{"author":"Luana","role":"student","text":"acho que é so pra ficar mais facil de engolir","talk_move":null,"t_sim":47.97},{"author":"Luana","role":"student","text":"pelo menos no meu ta assim","talk_move":null,"t_sim":51.27},{"author":"Duda","role":"student","text":"nao mas entao pq o açucar refinado dissolve mais rapido que o cubo?","talk_move":null,"t_sim":62.87},{"author":"Duda","role":"student","text":"faz sentido isso?","talk_move":null,"t_sim":81.7},{"author":"Luana","role":"student","text":"mds","talk_move":null,"t_sim":105.27},{"author":"Duda","role":"student","text":"e agora?","talk_move":null,"t_sim":123.85},{"author":"Luana","role":"student","text":"entao qual é a resposta?","talk_move":null,"t_sim":132.64},{"author":"Luana","role":"student","text":"mas eu ainda acho que mastigar é so pra comida descer mais facil","talk_move":null,"t_sim":158.9},{"author":"Duda","role":"student","text":"entao","talk_move":null,"t_sim":202.69},{"author":"Duda","role":"student","text":"pelo que eu li, as enzimas so funcionam por fora dos pedaços","talk_move":null,"t_sim":210.43},{"author":"Luana","role":"student","text":"essa aula ta durando uma eternidade hj","talk_move":null,"t_sim":340.7},{"author":"Duda","role":"student","text":"mano quanto tempo falta","talk_move":null,"t_sim":401.89},{"author":"Luana","role":"student","text":"verdade, as enzimas so funcionam por fora dos pedaços, vc ta certo","talk_move":null,"t_sim":423.33},{"author":"Duda","role":"student","text":"é pra escrever onde?","talk_move":null,"t_sim":461.04},{"author":"Luana","role":"student","text":"é na caixa de texto logo abaixo","talk_move":null,"t_sim":470.95},{"author":"Luana","role":"student","text":"isso, o que duda disse, pedaço menor = mt mais area de superficie","talk_move":null,"t_sim":487.01},{"author":"Duda","role":"student","text":"essa ja foi, proxima","talk_move":null,"t_sim":573.16},{"author":"Duda","role":"student","text":"oq tem na saliva afinal?","talk_move":null,"t_sim":578.41},{"author":"Luana","role":"student","text":"ei","talk_move":null,"t_sim":594.87},{"author":"Luana","role":"student","text":"aqui diz que a saliva tem amilase e ela transforma amido em açucar","talk_move":null,"t_sim":604.49},{"author":"Duda","role":"student","text":"acho que é bem isso kkkk","talk_move":null,"t_sim":609.28},{"author":"Luana","role":"student","text":"acho que a saliva acaba","talk_move":null,"t_sim":674.55},{"author":"Luana","role":"student","text":"entao para depois de um tmpo","talk_move":null,"t_sim":684.35},{"author":"Duda","role":"student","text":"luana pera nao, aparentemente as enzimas nao se gastam, uma faz milhares","talk_move":null,"t_sim":690.52},{"author":"Duda","role":"student","text":"eu acho pelo menos","talk_move":null,"t_sim":696.68},{"author":"Duda","role":"student","text":"oq acontece com as enzimas se esqentar muito?","talk_move":null,"t_sim":725.9},{"author":"Duda","role":"student","text":"*esquentar","talk_move":null,"t_sim":739.45},{"author":"Luana","role":"student","text":"sem spoiler pfv","talk_move":null,"t_sim":751.14},{"author":"Duda","role":"student","text":"aham","talk_move":null,"t_sim":770.52},{"author":"Luana","role":"student","text":"mano","talk_move":null,"t_sim":778.27},{"author":"Luana","role":"student","text":"aqui diz que muito quente muda o formato dela e ela para de funcionar","talk_move":null,"t_sim":785.13},{"author":"Duda","role":"student","text":"a tela do meu celular rachou","talk_move":null,"t_sim":817.14},{"author":"Luana","role":"student","text":"esqueci meu carregador","talk_move":null,"t_sim":836.41},{"author":"Duda","role":"student","text":"aham","talk_move":null,"t_sim":846.69},{"author":"Luana","role":"student","text":"tem uma temperatura que é melhor pra ela?","talk_move":null,"t_sim":875.14},{"author":"Duda","role":"student","text":"aparentemente a melhor temperatura pra amilase é 37","talk_move":null,"t_sim":884.66},{"author":"Duda","role":"student","text":"entao fica: pedaço menor = mt mais area de superficie + a amilase quebra o amido em maltose que é um açucar + as enzimas nao se gastam, uma faz milhares + 37 é mais rapido pq a amilase funciona melhor na temperatura do corpo + muito quente muda o formato dela e ela para de funcionar blz?","talk_move":null,"t_sim":893.7},{"author":"Luana","role":"student","text":"manda entao, mas nao to 100% convencido","talk_move":null,"t_sim":908.54}]},{"title":"CollabSim (no Clair) — Digestion detectives, 2 students, seed 7","lang":"en","task":"sci-enzyme-01","mode":null,"kind":"simulated student chat WITHOUT Clair interventions (base para Adelson inserir a Clair rodando o servidor real)","end":"the session time is up","messages":[{"author":"Ines","role":"student","text":"good evening","talk_move":null,"t_sim":33.74},{"author":"Ines","role":"student","text":"from what i read, enzymes only work on the outside of the pieces","talk_move":null,"t_sim":51.34},{"author":"Ines","role":"student","text":"not 100% sure","talk_move":null,"t_sim":59.03},{"author":"Caio","role":"student","text":"good evenng","talk_move":null,"t_sim":182.34},{"author":"Caio","role":"student","text":"chewing is only so it goes down easier","talk_move":null,"t_sim":194.94},{"author":"Ines","role":"student","text":"wait no, but then why does granulated sugar dissolve faster than a cube?","talk_move":null,"t_sim":264.03},{"author":"Caio","role":"student","text":"who else listens to music while doing this","talk_move":null,"t_sim":288.31},{"author":"Ines","role":"student","text":"where is the activity help","talk_move":null,"t_sim":338.16},{"author":"Caio","role":"student","text":"not sure but something with the numbers?","talk_move":null,"t_sim":354.59},{"author":"Ines","role":"student","text":"so","talk_move":null,"t_sim":380.05},{"author":"Ines","role":"student","text":"mine says smaller pieces = way more surface area","talk_move":null,"t_sim":382.84},{"author":"Caio","role":"student","text":"its on the first tab at the top","talk_move":null,"t_sim":394.26},{"author":"Ines","role":"student","text":"did it save lol","talk_move":null,"t_sim":422.43},{"author":"Caio","role":"student","text":"lowkey my team is gonna win the cup lol","talk_move":null,"t_sim":478.51},{"author":"Ines","role":"student","text":"wait im confused","talk_move":null,"t_sim":587.98},{"author":"Caio","role":"student","text":"no but i think its just so its easier to swallow","talk_move":null,"t_sim":589.9},{"author":"Ines","role":"student","text":"okk","talk_move":null,"t_sim":684.17},{"author":"Caio","role":"student","text":"mine saved when i clicked outside the box","talk_move":null,"t_sim":711.55},{"author":"Ines","role":"student","text":"so the question is why do you think breaking food into small pieces is good for digestion?","talk_move":null,"t_sim":833.5},{"author":"Caio","role":"student","text":"i wanna go home","talk_move":null,"t_sim":853.07},{"author":"Ines","role":"student","text":"ok thhats true","talk_move":null,"t_sim":856.81},{"author":"Caio","role":"student","text":"okk","talk_move":null,"t_sim":865.0},{"author":"Ines","role":"student","text":"so are we doing this one or what","talk_move":null,"t_sim":1005.99},{"author":"Caio","role":"student","text":"hello?? lets do this","talk_move":null,"t_sim":1126.28},{"author":"Ines","role":"student","text":"ok","talk_move":null,"t_sim":1231.44},{"author":"Caio","role":"student","text":"ok so what do we put for this one","talk_move":null,"t_sim":1374.67},{"author":"Ines","role":"student","text":"ok time is almost up, lets send what we have: cutting it up gives more surface for the juices, and enzymes only work on the outside of the pieces","talk_move":null,"t_sim":1450.64},{"author":"Caio","role":"student","text":"alright, but i still think im kinda right","talk_move":null,"t_sim":1466.61}]}]</script>
+<script>
+/*
+ * Clair page script.
+ *
+ * TO SWAP THE DEMO CONVERSATIONS: replace the JSON inside
+ *   the <script type="application/json" id="replay-data"> element
+ * (just above this script; keep its opening and closing tags) with a new array in the same format as replay.json:
+ *   [{ "title": "...", "lang": "pt-BR" | "en", "kind": "illustrative ..." | "simulated ...",
+ *      "messages": [{ "author": "Ana", "role": "student" | "clair", "text": "...",
+ *                     "talk_move": "goal2_reorienting" | null,
+ *                     "t_sim": 12.3,            // optional: simulated seconds, drives pacing
+ *                     "pause_before": "..." }]  // optional: shown as a divider before the message
+ *   }]
+ * "kind" containing "illustrative" goes to the first tab; containing "simulated" goes to the
+ * second tab (one conversation per language; pt-* is used for PT, otherwise EN).
+ * A real Clair log exported this way plays as-is. Talk-move badges use the names in
+ * content-data -> moves.items (matched by id). Keep "</" escaped as "<\/" inside the JSON.
+ */
+(function(){
+  "use strict";
+  var C = JSON.parse(document.getElementById("content-data").textContent);
+  var R = JSON.parse(document.getElementById("replay-data").textContent);
+  var GOALS = ["g1","g2","g3","g4"];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = "en";
+  var T = function(){ return C[lang] || C.en || C.pt; };
+
+  function get(obj, path){ return path.split(".").reduce(function(o,k){ return o == null ? o : o[k]; }, obj); }
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs){
+      if (attrs[k] == null) continue;
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function(c){ if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function clear(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+
+  /* ---------- goals & moves lookup ---------- */
+  function goalIndex(goalRef){
+    var goals = (T().moves && T().moves.goals) || [];
+    for (var i = 0; i < goals.length; i++) if (String(goals[i].id) === String(goalRef)) return i;
+    var m = String(goalRef || "").match(/(\d)/);
+    if (m){ var d = +m[1]; if (d >= 1 && d <= 4) return d - 1; }
+    return -1;
+  }
+  function moveById(id){
+    var items = (T().moves && T().moves.items) || [];
+    var short = String(id || "").replace(/^goal\d_/, "");
+    for (var i = 0; i < items.length; i++) if (items[i].id === id || items[i].id === short) return items[i];
+    return null;
+  }
+  function goalClassForMove(id){
+    var it = moveById(id);
+    var gi = it ? goalIndex(it.goal) : -1;
+    if (gi < 0){ var m = String(id || "").match(/^goal(\d)/); if (m) gi = +m[1] - 1; }
+    return gi >= 0 && gi < 4 ? GOALS[gi] : "g0";
+  }
+
+  /* ---------- chat rendering (shared) ---------- */
+  var studentColors = ["#2F5597","#9C4A15","#5B4A8A","#2B6E6A","#7A3B5A","#4A6B1F"];
+  function colorFor(name, map){
+    if (!(name in map)) map[name] = studentColors[Object.keys(map).length % studentColors.length];
+    return map[name];
+  }
+  var AV = document.querySelector(".brand img").getAttribute("src");
+  function msgNode(m, cmap, animate){
+    var isClair = m.role === "clair";
+    var av = isClair ? el("span", {class:"av"}, [el("img", {src:AV, alt:"", width:"32", height:"32"})])
+                     : el("span", {class:"av", "aria-hidden":"true", text:(m.author || "?").charAt(0).toUpperCase()});
+    if (!isClair) av.style.setProperty("--sc", colorFor(m.author, cmap));
+    var body = el("div", {class:"body"}, [el("span", {class:"name", text:m.author}), el("span", {text:m.text})]);
+    if (isClair && m.talk_move){
+      var it = moveById(m.talk_move);
+      body.appendChild(el("br"));
+      body.appendChild(el("span", {class:"badge " + goalClassForMove(m.talk_move), text: it ? it.name : prettyId(m.talk_move)}));
+    }
+    return el("div", {class:"msg" + (isClair ? " clair" : "") + (animate && !reduce ? " enter" : "")}, [av, body]);
+  }
+  function prettyId(id){ var t = String(id).replace(/^goal\d_/, "").replace(/_/g, "-"); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function sysNode(text){ return el("div", {class:"sysline", text:text}); }
+
+  /* ---------- static text ---------- */
+  function applyText(){
+    document.querySelectorAll("[data-t]").forEach(function(n){
+      var v = get(T(), n.getAttribute("data-t"));
+      n.textContent = v == null ? "" : v;
+    });
+    var nav = document.getElementById("navlist"); clear(nav);
+    ["about","how","moves","demo","pubs","run"].forEach(function(k){
+      var v = get(T(), "nav." + k); if (v) nav.appendChild(el("li", null, [el("a", {href:"#" + k, text:v})]));
+    });
+    var ap = document.getElementById("about-paras"); clear(ap);
+    ((T().about && T().about.paras) || []).forEach(function(p){ ap.appendChild(el("p", {text:p})); });
+    var rt = document.getElementById("run-text"); clear(rt);
+    if (T().run && T().run.text) String(T().run.text).split(/\n\n+/).forEach(function(p){ rt.appendChild(el("p", {text:p})); });
+    var L = C.links || {};
+    var al = document.getElementById("api-link"); al.href = L.api_docs || "#"; al.textContent = (T().run && T().run.api_label) || ""; document.getElementById("api-p").hidden = !L.api_docs;
+    document.getElementById("cta-code").href = L.repo || "#";
+    document.getElementById("f-repo").href = L.repo || "#";
+    document.getElementById("f-repo").parentNode.hidden = !L.repo;
+    document.getElementById("f-orcid").href = L.orcid || "#";
+    var code = (T().run && T().run.code) || C.run_code || (L.docker ? (/^(https?:|docker\s)/.test(L.docker) ? L.docker : "docker pull " + L.docker) : "");
+    document.getElementById("code-text").textContent = code;
+    document.getElementById("code").hidden = !code;
+    document.getElementById("code-label").textContent = (T().run && T().run.code_label) || "";
+    var copyLbl = lang === "pt" ? "Copiar" : "Copy";
+    document.getElementById("btn-copy").setAttribute("aria-label", copyLbl);
+    document.getElementById("btn-copy").title = copyLbl;
+    var t = get(T(), "hero.title"); document.title = t ? "Clair · " + t : "Clair";
+    var d = get(T(), "hero.lead"); if (d){ var md = document.querySelector('meta[name="description"]'); if (!md){ md = el("meta", {name:"description"}); document.head.appendChild(md); } md.content = d; }
+  }
+
+  /* ---------- hero bubble: first Clair line of the first illustrative example ---------- */
+  function heroBubble(){
+    var b = document.getElementById("hero-bubble");
+    var first = ((T().moves && T().moves.items) || []).filter(function(it){ return it.example; })[0];
+    if (first){ document.getElementById("hero-bubble-text").textContent = first.example; b.hidden = false; return; }
+    var ex = R.filter(function(c){ return /illustrative/.test(c.kind || ""); });
+    for (var i = 0; i < ex.length; i++){
+      var m = (ex[i].messages || []).filter(function(x){ return x.role === "clair"; })[0];
+      if (m){ document.getElementById("hero-bubble-text").textContent = m.text; b.hidden = false; return; }
+    }
+  }
+
+  /* ---------- pipeline ---------- */
+  function renderPipe(){
+    var ol = document.getElementById("pipe"); clear(ol);
+    var steps = (T().how && T().how.steps) || [];
+    ol.style.setProperty("--n", Math.max(steps.length, 1));
+    steps.forEach(function(s, i){
+      ol.appendChild(el("li", null, [
+        el("div", {class:"node", "aria-hidden":"true"}, [el("span", {class:"dot", text:String(i + 1)}), el("span", {class:"line"})]),
+        el("div", null, [el("h3", {text:String(s.name || "").replace(/^\s*\d+[.)]\s*/, "")}), el("p", {text:s.text})])
+      ]));
+    });
+  }
+
+  /* ---------- talk-move explainer ---------- */
+  var openMove = null;
+  function renderMoves(){
+    var M = T().moves || {}, goals = M.goals || [], items = M.items || [];
+    var lanes = document.getElementById("lanes"), det = document.getElementById("move-detail");
+    if (det.parentNode === lanes) lanes.parentNode.insertBefore(det, lanes.nextSibling);
+    clear(lanes);
+    var groups = goals.map(function(){ return []; }), orphans = [];
+    items.forEach(function(it){ var gi = goalIndex(it.goal); if (gi >= 0 && gi < goals.length) groups[gi].push(it); else orphans.push(it); });
+    var laneDefs = goals.map(function(g, i){ return {g:g, cls:GOALS[i] || "g0", items:groups[i], num:i + 1}; });
+    if (orphans.length) laneDefs.push({g:null, cls:"g0", items:orphans});
+    lanes.style.setProperty("--n", laneDefs.length);
+    laneDefs.forEach(function(L){
+      var head = el("div", {class:"lane-head"});
+      if (L.g){
+        head.appendChild(el("h3", {text:L.g.name}));
+        if (L.g.text) head.appendChild(el("p", {text:L.g.text}));
+      }
+      var ul = el("ul");
+      L.items.forEach(function(it){
+        var b = el("button", {type:"button", class:"move", "aria-expanded":"false", "aria-controls":"move-detail", "data-id":it.id}, [el("span", {text:it.name}), el("span", {class:"chev", "aria-hidden":"true"})]);
+        b.addEventListener("click", function(){ toggleMove(it.id); });
+        ul.appendChild(el("li", null, [b]));
+      });
+      lanes.appendChild(el("div", {class:"lane " + L.cls, role:"group", "aria-label": L.g ? L.g.name : null}, [head, ul]));
+    });
+    // other modes
+    var mo = document.getElementById("modes"); clear(mo);
+    if (M.other_modes && M.other_modes.length){
+      mo.appendChild(el("h3", {text:M.other_modes_title || ""}));
+      var dl = el("dl");
+      M.other_modes.forEach(function(x){ dl.appendChild(el("div", null, [el("dt", {text:x.name}), el("dd", {text:x.text})])); });
+      mo.appendChild(dl);
+    }
+    if (openMove && moveById(openMove)) showMove(openMove, false); else hideMove();
+  }
+  function hideMove(){ openMove = null; document.getElementById("move-detail").hidden = true; syncMoveButtons(); }
+  function syncMoveButtons(){
+    document.querySelectorAll(".move").forEach(function(b){ b.setAttribute("aria-expanded", String(b.getAttribute("data-id") === openMove)); });
+  }
+  function toggleMove(id){ if (openMove === id) hideMove(); else showMove(id, true); }
+  function showMove(id, scroll){
+    openMove = id;
+    var it = moveById(id), d = document.getElementById("move-detail");
+    var cls = goalClassForMove(id);
+    d.className = "detail " + cls; clear(d);
+    var M = T().moves || {}, gi = goalIndex(it.goal), g = (M.goals || [])[gi];
+    var left = el("div", null, [
+      g ? el("p", {class:"lbl", text:g.name}) : null,
+      el("h3", {text:it.name}),
+      el("p", {class:"detail-when", text:it.when}),
+      it.example ? el("blockquote", {text:it.example, lang:it.example_lang || null}) : null
+    ]);
+    d.appendChild(left);
+    var conv = R.filter(function(c){ return /illustrative/.test(c.kind || "") && (c.messages || []).some(function(m){ return m.talk_move && moveById(m.talk_move) === it; }); })[0];
+    if (conv){
+      var chat = el("div", {class:"chat", lang: conv.lang || "en"}), cmap = {};
+      conv.messages.forEach(function(m){ if (m.pause_before) chat.appendChild(sysNode(m.pause_before)); chat.appendChild(msgNode(m, cmap, false)); });
+      d.appendChild(el("div", {style:"background:var(--paper);border-radius:8px;padding:16px"}, [M.example_caption ? el("p", {class:"note", style:"margin:0 0 12px;background:none;padding:0", text:M.example_caption}) : null, chat]));
+    }
+    var lanesEl = document.getElementById("lanes");
+    var btn = document.querySelector('.move[data-id="' + id + '"]');
+    if (window.matchMedia("(max-width:640px)").matches && btn){
+      var lane = btn.closest(".lane"); if (lane.nextSibling !== d) lane.parentNode.insertBefore(d, lane.nextSibling);
+    } else if (lanesEl.nextSibling !== d){ lanesEl.parentNode.insertBefore(d, lanesEl.nextSibling); }
+    d.hidden = false; syncMoveButtons();
+    if (scroll){
+      var r = d.getBoundingClientRect();
+      if (r.top > window.innerHeight - 120) d.scrollIntoView({block:"nearest", behavior: reduce ? "auto" : "smooth"});
+    }
+  }
+
+  /* ---------- replay player ---------- */
+  var P = {tab:"examples", list:[], idx:0, pos:0, playing:false, speed:1, timer:null, typing:null, cmap:{}};
+  function convsFor(tab){
+    if (tab === "examples") return R.filter(function(c){ return /illustrative/.test(c.kind || ""); });
+    var sims = R.filter(function(c){ return /simulated/.test(c.kind || "") && !/illustrative/.test(c.kind || ""); });
+    var want = sims.filter(function(c){ return lang === "pt" ? /^pt/i.test(c.lang || "") : !/^pt/i.test(c.lang || ""); });
+    return want.length ? want : sims;
+  }
+  function convColorClass(c){
+    var m = (c.messages || []).filter(function(x){ return x.role === "clair" && x.talk_move; })[0];
+    return m ? goalClassForMove(m.talk_move) : "g0";
+  }
+  function renderPlayer(keepConv){
+    var D = T().demo || {};
+    document.getElementById("player-note").textContent = P.tab === "examples" ? (D.examples_note || "") : (D.sim_note || "");
+    document.querySelectorAll("#tabs [role=tab]").forEach(function(b){
+      var on = b.getAttribute("data-tab") === P.tab;
+      b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+      if (on) document.getElementById("panel").setAttribute("aria-labelledby", b.id);
+    });
+    var prevTitle = keepConv && P.list[P.idx] ? P.list[P.idx].title : null;
+    P.list = convsFor(P.tab);
+    if (!keepConv) P.idx = 0;
+    var ul = document.getElementById("convlist"); clear(ul);
+    var showList = P.list.length > 1;
+    ul.hidden = !showList;
+    P.list.forEach(function(c, i){
+      var b = el("button", {type:"button", class:convColorClass(c), "aria-current": String(i === P.idx), lang:c.lang || null}, [el("span", {class:"sw", "aria-hidden":"true"}), el("span", {text:c.title})]);
+      b.addEventListener("click", function(){ P.idx = i; renderPlayer(true); restart(true); });
+      ul.appendChild(el("li", null, [b]));
+    });
+    if (keepConv && prevTitle && (!P.list[P.idx] || P.list[P.idx].title !== prevTitle)) { P.idx = 0; restart(false); }
+    updateHead(); updateControls();
+    // re-render badges in current language without resetting position
+    redrawLog();
+  }
+  function cur(){ return P.list[P.idx] || {messages:[]}; }
+  function updateHead(){
+    var c = cur(), h = document.getElementById("stage-head"); clear(h);
+    h.appendChild(el("strong", {text:c.title || "", lang:c.lang || null}));
+    h.appendChild(el("span", {text:(Math.min(P.pos, c.messages.length)) + " / " + c.messages.length, "aria-hidden":"true"}));
+    document.getElementById("prog").style.width = (c.messages.length ? 100 * P.pos / c.messages.length : 0) + "%";
+  }
+  function updateControls(){
+    var D = T().demo || {}, done = P.pos >= cur().messages.length;
+    var bp = document.getElementById("btn-play");
+    bp.textContent = P.playing ? (D.pause || "") : (D.play || "");
+    bp.setAttribute("aria-pressed", String(P.playing));
+    document.getElementById("btn-step").disabled = done;
+    document.querySelectorAll("#speeds button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-speed") === P.speed)); });
+  }
+  function redrawLog(){
+    var chat = document.getElementById("chat"); clear(chat); P.cmap = {};
+    var c = cur(); chat.setAttribute("lang", c.lang || "en");
+    for (var i = 0; i < P.pos && i < c.messages.length; i++){
+      var m = c.messages[i];
+      if (m.pause_before) chat.appendChild(sysNode(m.pause_before));
+      chat.appendChild(msgNode(m, P.cmap, false));
+    }
+    if (P.typing) chat.appendChild(P.typing);
+  }
+  function scrollLog(){ var log = document.getElementById("log"); log.scrollTop = log.scrollHeight; }
+  function delayFor(i){
+    // milliseconds of "typing" before message i appears, at 1x
+    var msgs = cur().messages, m = msgs[i], base;
+    if (m.t_sim != null && i > 0 && msgs[i - 1].t_sim != null){
+      base = Math.min(Math.max((m.t_sim - msgs[i - 1].t_sim) * 1000 * 0.35, 700), 3200);
+    } else {
+      base = Math.min(700 + (m.text || "").length * 28, 3400);
+    }
+    if (m.role === "clair") base += 500;
+    return base / P.speed;
+  }
+  function stopTimer(){ if (P.timer){ clearTimeout(P.timer); P.timer = null; } }
+  function removeTyping(){ if (P.typing && P.typing.parentNode) P.typing.parentNode.removeChild(P.typing); P.typing = null; }
+  function showTyping(m){
+    removeTyping();
+    var isClair = m.role === "clair";
+    var av = isClair ? el("span", {class:"av"}, [el("img", {src:AV, alt:"", width:"32", height:"32"})])
+                     : el("span", {class:"av", "aria-hidden":"true", text:(m.author || "?").charAt(0).toUpperCase()});
+    if (!isClair) av.style.setProperty("--sc", colorFor(m.author, P.cmap));
+    P.typing = el("div", {class:"msg typing" + (isClair ? " clair" : ""), "aria-hidden":"true"}, [av,
+      el("div", {class:"body"}, [el("span", {class:"name", text:m.author}), el("span", {class:"dots"}, [el("i"), el("i"), el("i")])])]);
+    document.getElementById("chat").appendChild(P.typing); scrollLog();
+  }
+  function reveal(){
+    var c = cur(); if (P.pos >= c.messages.length) return;
+    var m = c.messages[P.pos]; removeTyping();
+    var chat = document.getElementById("chat");
+    if (m.pause_before) chat.appendChild(sysNode(m.pause_before));
+    chat.appendChild(msgNode(m, P.cmap, true));
+    P.pos++; updateHead(); scrollLog();
+  }
+  function schedule(){
+    stopTimer();
+    var c = cur();
+    if (!P.playing) return;
+    if (P.pos >= c.messages.length){ P.playing = false; updateControls(); return; }
+    var m = c.messages[P.pos];
+    var pre = 0;
+    if (m.pause_before && !P._paused){
+      // show the pause marker first, hold, then type
+      P._paused = true;
+      document.getElementById("chat").appendChild(sysNode(m.pause_before)); scrollLog();
+      P.timer = setTimeout(schedule, 1800 / P.speed); return;
+    }
+    showTyping(m);
+    P.timer = setTimeout(function(){
+      var mm = cur().messages[P.pos];
+      var hadMarker = P._paused; P._paused = false;
+      removeTyping();
+      var chat = document.getElementById("chat");
+      if (mm.pause_before && !hadMarker) chat.appendChild(sysNode(mm.pause_before));
+      chat.appendChild(msgNode(mm, P.cmap, true));
+      P.pos++; updateHead(); scrollLog(); updateControls();
+      P.timer = setTimeout(schedule, 250 / P.speed);
+    }, delayFor(P.pos) + pre);
+  }
+  function play(){ if (P.pos >= cur().messages.length){ restart(false); } P.playing = true; updateControls(); schedule(); }
+  function pause(){
+    P.playing = false; stopTimer(); removeTyping();
+    if (P._paused){ P._paused = false; redrawLog(); }
+    updateControls();
+  }
+  function step(){
+    var wasMarker = P._paused;
+    pause();
+    if (P.pos >= cur().messages.length) return;
+    P._paused = false;
+    reveal(); updateControls();
+  }
+  function restart(autoplay){
+    stopTimer(); removeTyping(); P._paused = false; P.pos = 0; P.playing = false;
+    redrawLog(); updateHead(); updateControls();
+    if (autoplay) play();
+  }
+  function initPlayer(){
+    document.getElementById("btn-play").addEventListener("click", function(){ P.playing ? pause() : play(); });
+    document.getElementById("btn-step").addEventListener("click", step);
+    document.getElementById("btn-restart").addEventListener("click", function(){ restart(P.playing); });
+    document.querySelectorAll("#speeds button").forEach(function(b){
+      b.addEventListener("click", function(){ P.speed = +b.getAttribute("data-speed"); updateControls(); if (P.playing && !P._paused){ schedule(); } });
+    });
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("#tabs [role=tab]"));
+    tabs.forEach(function(b, i){
+      b.addEventListener("click", function(){ if (P.tab === b.getAttribute("data-tab")) return; P.tab = b.getAttribute("data-tab"); pause(); P.idx = 0; P.pos = 0; renderPlayer(false); restart(false); });
+      b.addEventListener("keydown", function(e){
+        var k = e.key, j = null;
+        if (k === "ArrowRight") j = (i + 1) % tabs.length; else if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+        else if (k === "Home") j = 0; else if (k === "End") j = tabs.length - 1;
+        if (j != null){ e.preventDefault(); tabs[j].focus(); tabs[j].click(); }
+      });
+    });
+    renderPlayer(false);
+  }
+
+  /* ---------- publications ---------- */
+  function renderPubs(){
+    var out = document.getElementById("pubs-out"); clear(out);
+    var pubs = (C.publications || []).slice(), Pp = T().pubs || {};
+    function link(p, cls){ return p.url ? el("a", {href:p.url, class:cls || null, rel:"noopener", target:"_blank", text:p.title}) : el("span", {text:p.title}); }
+    function block(list, label, cls){
+      if (!list.length) return;
+      var years = {};
+      list.forEach(function(p){ var y = p.year || ""; (years[y] = years[y] || []).push(p); });
+      var b = el("div", {class:"pubs-block " + cls}, [el("h3", {text:label || ""})]);
+      Object.keys(years).sort(function(a, b){ return (+b || 0) - (+a || 0); }).forEach(function(y){
+        var ul = el("ul");
+        years[y].forEach(function(p){ ul.appendChild(el("li", null, [link(p), el("br"), el("span", {class:"meta", text:p.venue || ""})])); });
+        b.appendChild(el("div", {class:"year-group"}, [el("div", {class:"y", text:String(y)}), ul]));
+      });
+      out.appendChild(b);
+    }
+    block(pubs.filter(function(p){ return p.featured; }), Pp.featured_label, "is-featured");
+    block(pubs.filter(function(p){ return !p.featured; }), Pp.all_label, "is-other");
+  }
+
+  /* ---------- copy ---------- */
+  document.getElementById("btn-copy").addEventListener("click", function(){
+    var txt = document.getElementById("code-text").textContent, btn = this, icons = btn.querySelectorAll("svg");
+    function ok(){ icons[0].hidden = true; icons[1].hidden = false; setTimeout(function(){ icons[0].hidden = false; icons[1].hidden = true; }, 1600); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+    } catch (e){ fallback(); }
+    function fallback(){
+      var ta = el("textarea", {style:"position:fixed;opacity:0"}); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e){} document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- language ---------- */
+  function setLang(l, save){
+    lang = (l === "pt" && C.pt) ? "pt" : "en";
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    if (save){ try { localStorage.setItem("clair-lang", lang); } catch (e){} }
+    applyText(); heroBubble(); renderPipe(); renderMoves(); renderPubs();
+    if (P.list.length){
+      var wasSim = P.tab === "sim";
+      if (wasSim){ pause(); renderPlayer(false); restart(false); } else renderPlayer(true);
+    }
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang"), true); }); });
+
+  var initial = null;
+  try { initial = localStorage.getItem("clair-lang"); } catch (e){}
+  if (initial !== "pt" && initial !== "en"){
+    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    initial = /^pt\b/i.test(nl) ? "pt" : "en";
+  }
+  setLang(initial, false);
+  initPlayer();
+})();
+</script>
+</body>
+</html>
