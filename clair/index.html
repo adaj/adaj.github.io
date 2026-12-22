@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clair</title>
+<title>Clair — Collaborative Learning Agent for Interactive Reasoning | Papers &amp; Demo</title>
+<meta name="description" content="Clair (Collaborative Learning Agent for Interactive Reasoning) is an open-source conversational agent by Adelson de Araujo (IMD/UFRN, University of Twente) that fosters Academically Productive Talk in student group chats. Explore the interactive demo, Docker setup, and peer-reviewed publications.">
+<meta name="author" content="Adelson de Araujo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adaj.github.io/clair/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adaj.github.io/clair/">
+<meta property="og:title" content="Clair — Collaborative Learning Agent for Interactive Reasoning">
+<meta property="og:description" content="Open-source conversational agent for collaborative learning (Academically Productive Talk). Interactive demo, Docker setup, and publications by Adelson de Araujo.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clair — Collaborative Learning Agent for Interactive Reasoning">
+<meta name="twitter:description" content="Open-source conversational agent for collaborative learning. Interactive demo, code, and publications.">
 <meta name="claude:search" content="Bilingual (Portuguese and English) presentation page for Clair, a conversational agent that joins student group chats and asks talk-move questions from the Academically Productive Talk framework. Visitors read how it works, explore the talk moves by goal in a colour-coded explainer, replay example and simulated chats step by step, and browse publications. Project landing page with a chat replay demo.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,12 +275,12 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
   <section class="hero" id="top">
     <div class="wrap">
       <div>
-        <p class="kicker" data-t="hero.kicker"></p>
-        <h1 data-t="hero.title"></h1>
-        <p class="lead" data-t="hero.lead"></p>
+        <p class="kicker" data-t="hero.kicker">A conversational agent for collaborative learning</p>
+        <h1 data-t="hero.title">Clair: a group member who asks good questions</h1>
+        <p class="lead" data-t="hero.lead">Clair follows small-group student chats and, when its rules call for it, asks a short question to prompt discussion. It does not hand out answers; it gives the floor back to the students.</p>
         <div class="ctas">
-          <a class="btn solid" href="#demo" data-t="hero.cta_demo"></a>
-          <a class="btn" id="cta-code" href="#" data-t="hero.cta_code"></a>
+          <a class="btn solid" href="#demo" data-t="hero.cta_demo">See the demo</a>
+          <a class="btn" id="cta-code" href="https://github.com/adaj/clair-oss" data-t="hero.cta_code">Code on GitHub</a>
         </div>
       </div>
       <figure class="hero-figure" aria-hidden="true" style="margin:0">
@@ -279,8 +292,12 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
 
   <section id="about">
     <div class="wrap about-grid">
-      <div><p class="sec-num" aria-hidden="true">1</p><h2 data-t="about.title"></h2></div>
-      <div class="prose" id="about-paras"></div>
+      <div><p class="sec-num" aria-hidden="true">1</p><h2 data-t="about.title">About Clair</h2></div>
+      <div class="prose" id="about-paras">
+        <p>Clair (Collaborative Learning Agent for Interactive Reasoning) is a collaborative conversational agent. It joins chats between students and uses learning analytics and a fuzzy expert system to decide when to step in with a talk move: a question or prompt that encourages students to explain, listen, and build on each other's ideas.</p>
+        <p>The talk moves follow the Academically Productive Talk (APT) framework, also called Accountable Talk, described by Michaels and O'Connor (2015). Clair does not teach content or answer task questions. Its job is to facilitate dialogue among the students themselves.</p>
+        <p>Adelson de Araujo built Clair during his PhD in Instructional Technology at the University of Twente (2024). The project received the Catalyst Award in the Learning Agency Tools Competition 2024. Adelson is now a professor at IMD/UFRN, and Clair's code is open source under the Apache 2.0 license.</p>
+      </div>
     </div>
   </section>
 
@@ -335,9 +352,34 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
 
   <section id="pubs">
     <div class="wrap">
-      <div class="sec-head"><p class="sec-num" aria-hidden="true">5</p><h2 data-t="pubs.title"></h2><p class="intro" data-t="pubs.intro"></p></div>
-      <div id="pubs-out"></div>
-      <p class="pubnote" data-t="pubs.note"></p>
+      <div class="sec-head"><p class="sec-num" aria-hidden="true">5</p><h2 data-t="pubs.title">Publications</h2><p class="intro" data-t="pubs.intro">Papers on Clair, conversational agents, and collaborative learning.</p></div>
+      <div id="pubs-out">
+        <div class="pubs-block is-featured">
+          <h3>Clair and collaborative learning</h3>
+          <div class="year-group"><div class="y">2026</div><ul>
+            <li><a href="https://doi.org/10.1109/icalt68022.2026.00038" rel="noopener" target="_blank">Enhancing Student Engagement in Peer Discussions: The Role of a Collaborative Conversational Agent</a><br><span class="meta">IEEE ICALT 2026</span></li>
+            <li><a href="https://doi.org/10.1109/icalt68022.2026.00041" rel="noopener" target="_blank">How Does an AI Conversational Agent Shape Students' Metacognitive Talk in Collaborative Learning?</a><br><span class="meta">IEEE ICALT 2026</span></li>
+            <li><a href="https://doi.org/10.1109/icalt68022.2026.00043" rel="noopener" target="_blank">Enhancing Cognitive Skills in Online Student Dialogues with a Collaborative Conversational Agent</a><br><span class="meta">IEEE ICALT 2026</span></li>
+          </ul></div>
+          <div class="year-group"><div class="y">2025</div><ul>
+            <li><a href="https://doi.org/10.1007/s40593-025-00469-7" rel="noopener" target="_blank">Investigating the Impact of a Collaborative Conversational Agent on Dialogue Productivity and Knowledge Acquisition</a><br><span class="meta">International Journal of Artificial Intelligence in Education</span></li>
+            <li><a href="https://doi.org/10.1007/978-3-031-98465-5_27" rel="noopener" target="_blank">The Impact of AI-Based Collaborative Conversational Agents on Metacognitive Awareness</a><br><span class="meta">Lecture Notes in Computer Science</span></li>
+            <li><a href="https://doi.org/10.22318/cscl2025.148870" rel="noopener" target="_blank">Supporting productive dialogue with collaborative conversational agents: Frequency and sequence of learner behavior</a><br><span class="meta">CSCL 2025</span></li>
+            <li><a href="https://doi.org/10.22318/cscl2025.370057" rel="noopener" target="_blank">Exploring human-AI interactions across various learning tasks: Diverse perspectives on augmenting learner</a><br><span class="meta">CSCL 2025</span></li>
+          </ul></div>
+          <div class="year-group"><div class="y">2024</div><ul>
+            <li><a href="https://doi.org/10.1111/jcal.13007" rel="noopener" target="_blank">A learning analytics-based collaborative conversational agent to foster productive dialogue in inquiry learning</a><br><span class="meta">Journal of Computer Assisted Learning</span></li>
+            <li><a href="https://doi.org/10.1007/978-3-031-64299-9_36" rel="noopener" target="_blank">Enhancing Student Dialogue Productivity with Learning Analytics and Fuzzy Rules</a><br><span class="meta">AIED 2024 (Lecture Notes in Computer Science)</span></li>
+            <li><a href="https://doi.org/10.1145/3640794.3665585" rel="noopener" target="_blank">MAI - A Proactive Speech Agent for Metacognitive Mediation in Collaborative Learning</a><br><span class="meta">ACM Conversational User Interfaces (CUI 2024)</span></li>
+            <li><a href="https://doi.org/10.1145/3640794.3669997" rel="noopener" target="_blank">EduCUI: The First International Workshop for Conversational User Interfaces in Education</a><br><span class="meta">ACM Conversational User Interfaces (CUI 2024)</span></li>
+          </ul></div>
+          <div class="year-group"><div class="y">2023</div><ul>
+            <li><a href="https://doi.org/10.1016/j.caeai.2023.100123" rel="noopener" target="_blank">Automated coding of student chats, a trans-topic and language approach</a><br><span class="meta">Computers and Education: Artificial Intelligence</span></li>
+            <li><a href="https://doi.org/10.22318/cscl2023.469853" rel="noopener" target="_blank">Supporting collaborative online science education with a transferable and configurable conversational agent</a><br><span class="meta">CSCL 2023</span></li>
+          </ul></div>
+        </div>
+      </div>
+      <p class="pubnote" data-t="pubs.note">List compiled via OpenAlex from the author's ORCID identifier; it may be incomplete. See ORCID for the complete, up-to-date list.</p>
     </div>
   </section>
 
@@ -478,7 +520,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
     var copyLbl = lang === "pt" ? "Copiar" : "Copy";
     document.getElementById("btn-copy").setAttribute("aria-label", copyLbl);
     document.getElementById("btn-copy").title = copyLbl;
-    var t = get(T(), "hero.title"); document.title = t ? "Clair · " + t : "Clair";
+    document.title = lang === "pt" ? "Clair — Agente conversacional para aprendizagem colaborativa | Artigos e Demo" : "Clair — Collaborative Learning Agent for Interactive Reasoning | Papers & Demo";
     var d = get(T(), "hero.lead"); if (d){ var md = document.querySelector('meta[name="description"]'); if (!md){ md = el("meta", {name:"description"}); document.head.appendChild(md); } md.content = d; }
   }
 
